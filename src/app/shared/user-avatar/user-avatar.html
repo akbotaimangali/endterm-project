@@ -1,0 +1,39 @@
+<!-- src/app/shared/user-avatar/user-avatar.html -->
+
+<!-- если юзер залогинен -->
+<button
+  *ngIf="user$ | async as user; else guest"
+  type="button"
+  class="avatar-btn"
+  (click)="goToProfile()"
+>
+  <div class="avatar-circle">
+    <!-- если есть фото -->
+    <img
+      *ngIf="user.photoURL; else noPhoto"
+      [src]="user.photoURL"
+      alt="User avatar"
+      class="avatar-img"
+    />
+
+    <!-- если фото нет — буква -->
+    <ng-template #noPhoto>
+      <span class="avatar-letter">
+        {{ getInitial(user) }}
+      </span>
+    </ng-template>
+  </div>
+</button>
+
+<!-- если гость -->
+<ng-template #guest>
+  <button
+    type="button"
+    class="avatar-btn avatar-guest"
+    (click)="goToLogin()"
+  >
+    <div class="avatar-circle">
+      <span class="avatar-letter">?</span>
+    </div>
+  </button>
+</ng-template>

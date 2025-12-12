@@ -1,0 +1,197 @@
+.favorites-page {
+  position: relative;
+  min-height: 100vh;
+  padding: 40px 80px;
+  background: #050506;
+  color: #fff;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* back arrow */
+.back-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 36px;
+  height: 36px;
+
+  border-radius: 999px;
+  border: 1px solid rgba(107, 16, 35, 0.7);
+  background: rgba(0, 0, 0, 0.35);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+  text-decoration: none;
+
+  z-index: 10;
+  transition: 0.25s ease;
+}
+
+.back-btn:hover {
+  background: rgba(107, 16, 35, 0.35);
+  transform: translateX(-2px);
+}
+
+/* header */
+.favorites-header {
+  margin-top: 70px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.favorites-title {
+  font-size: 36px;
+  margin: 0 0 6px;
+}
+
+.favorites-subtitle {
+  margin: 0;
+  color: #f9a8d4;
+}
+
+/* states */
+.favorites-state {
+  margin-top: 24px;
+  color: #c9c9c9;
+}
+
+.favorites-state.error {
+  color: #ff8a8a;
+}
+
+/* grid */
+.favorites-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+/* card */
+.fav-card {
+  background: #0c0c10;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+
+  display: flex;
+  flex-direction: column;
+
+  min-height: 320px; /* ✅ одинаковая высота карточек */
+  transition: 0.15s ease;
+  border: 1px solid transparent;
+}
+
+.fav-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+  border-color: rgba(255, 135, 181, 0.55);
+}
+
+/* image */
+.fav-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.fav-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* body — column, button pinned bottom-right */
+.fav-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.fav-title {
+  font-size: 16px;
+  line-height: 1.25;
+  margin: 0;
+
+  /* ✅ максимум 2 строки, чтобы кнопка не прыгала */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+
+  margin-bottom: auto; /* ✅ толкает кнопку вниз */
+}
+
+/* remove — always same position */
+.remove-btn {
+  align-self: flex-end;
+
+  padding: 6px 12px;
+  font-size: 11px;
+  border-radius: 999px;
+  border: 1px solid #ff3f73;
+  background: transparent;
+  color: #fecaca;
+
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.remove-btn:hover {
+  background: #ff3f73;
+  color: #000;
+}
+
+/* clear button — bottom-left under grid */
+.clear-btn {
+  margin-top: 24px;
+  margin-left: 0;
+  align-self: flex-start;
+
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid #ffffff40;
+  background: transparent;
+  color: #fff;
+
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.clear-btn:hover {
+  border-color: #fff;
+  background: #ffffff10;
+}
+
+/* responsive */
+@media (max-width: 768px) {
+  .favorites-page {
+    padding: 24px 20px;
+  }
+
+  .favorites-header {
+    margin-top: 60px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .clear-btn {
+    align-self: flex-start;
+  }
+}

@@ -1,0 +1,401 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---------------------- */
+/*       HERO AREA        */
+/* ---------------------- */
+
+.hero {
+  min-height: 100vh;
+  padding: 40px 80px;
+  background: #050506;
+  color: #fff;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+  overflow: hidden;
+}
+
+/* ---------- HEADER ---------- */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 80px;
+}
+
+.logo {
+  font-size: 24px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.nav a {
+  margin-left: 32px;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #aaaaaa;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.nav a:hover {
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(255, 120, 160, 0.7);
+}
+
+/* ---------- CONTENT LAYOUT ---------- */
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.hero-text {
+  max-width: 420px;
+  margin-top: 80px;
+}
+
+.tagline {
+  font-family: 'Allura', cursive;
+  font-size: 70px;
+  margin-bottom: 20px;
+  line-height: 1.1;
+}
+
+.subtitle {
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #b0b0b0;
+  margin-bottom: 32px;
+  white-space: nowrap;
+}
+
+/* ---------- BUTTONS ---------- */
+
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn {
+  padding: 12px 28px;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: #ffffff;
+  color: #000000;
+}
+
+.btn-primary:hover {
+  background: #e4e4e4;
+}
+
+.btn-secondary {
+  border-color: #ffffff40;
+}
+
+.btn-secondary:hover {
+  border-color: #ffffff;
+}
+
+/* ---------- IMAGE SECTION ---------- */
+
+.hero-image {
+  position: relative;
+  width: 650px;
+  height: 500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  top: 100px;
+}
+
+/* Подсветка за ноутом и телефоном */
+.background-glow {
+  position: absolute;
+  left: 58%;
+  top: 40%;              /* 🔥 поднимаем подсветку выше */
+  width: 850px;          /* чуть меньше чтобы было аккуратно */
+  height: 650px;         /* тоже уменьшаем */
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(255, 80, 150, 0.40),
+    rgba(20, 0, 20, 0.6) 50%,
+    transparent 80%
+  );
+  filter: blur(80px);    /* делаем мягче */
+  z-index: 0;
+}
+
+
+
+/* Ноутбук */
+.laptop {
+  width: 600px;
+  border-radius: 18px;
+  position: absolute;
+  top: 0;
+  right: -50px;
+  z-index: 1;
+  filter: drop-shadow(0 40px 60px rgba(0, 0, 0, 0.9));
+}
+
+/* Телефон */
+.phone {
+  width: 230px;
+  position: absolute;
+  right: -20px;
+  top: -40px;
+  z-index: 2;
+  filter: drop-shadow(0 30px 45px rgba(0, 0, 0, 1));
+}
+
+.buttons button {
+  position: relative;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+.hero-image,
+.glow-bg {
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* -------------------------------------- */
+/*          OVERVIEW / STORY BLOCK        */
+/* -------------------------------------- */
+
+.overview-section {
+  position: relative;
+  padding: 140px 80px 180px;
+  background: #050506;
+  color: #ffffff;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+.overview-main-title {
+  position: relative;
+  z-index: 2;
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 70px;
+}
+
+/* Карточка с историей */
+.overview-box {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: 0 auto;
+  background: rgba(8, 8, 12, 0.95);
+  padding: 48px 54px;
+  border-radius: 28px;
+  overflow: hidden;               /* 🔥 glow не вылезает наружу */
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.7);
+}
+
+/* Подсветка ТЕПЕРЬ ВНУТРИ КАРТОЧКИ */
+.overview-glow {
+  position: absolute;
+  inset: -120px;                  /* чуть больше самой карточки */
+  background: radial-gradient(
+    circle,
+    rgba(255, 80, 150, 0.5),
+    rgba(15, 0, 20, 0.95) 55%,
+    transparent 80%
+  );
+  filter: blur(90px);
+  z-index: 0;                     /* за текстом */
+}
+
+
+
+/* Обертка для текста поверх подсветки */
+.overview-content {
+  position: relative;
+  z-index: 1;
+}
+
+.subheading {
+  font-size: 22px;
+  color: #ff87b5;
+  font-weight: 800;
+  margin-top: 26px;
+}
+
+.overview-text {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #e4e4e4;
+}
+
+/* -------------------------------------- */
+/*          FEATURES / ABOUT BLOCK        */
+/* -------------------------------------- */
+
+.features-section {
+  position: relative;
+  padding: 120px 80px 140px;
+  background: #050506;
+  color: #ffffff;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+/* Подсветка за карточками */
+.features-section::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 14%;                 /* было 8% → ближе вверх */
+  transform: translate(-50%, 0);
+  width: 900px;             /* было 1200 */
+  height: 420px;            /* было 600 */
+  background: radial-gradient(
+    circle,
+    rgba(255, 80, 150, 0.32), /* мягче */
+    rgba(20, 0, 20, 0.8) 55%,
+    transparent 78%
+  );
+  filter: blur(65px);        /* меньше размытие */
+  opacity: 0.8;
+  z-index: 0;
+}
+
+
+.features-title,
+.features-subtitle,
+.features-row {
+  position: relative;
+  z-index: 1;
+}
+
+.features-title {
+  font-size: 28px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.features-subtitle {
+  color: #c1c1c1;
+  max-width: 520px;
+  line-height: 1.6;
+  margin-bottom: 34px;
+}
+
+.features-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin-top: 80px;
+}
+
+/* Карточка */
+
+.feature-card {
+  flex: 1;
+  background: #0c0c0f;
+  padding: 24px;
+  border-radius: 22px;
+  color: #ffffff;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  max-width: 320px;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 55px rgba(0, 0, 0, 0.55);
+}
+
+.feature-card h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: #ff87b5;
+  font-weight: 600;
+}
+
+.feature-card p {
+  font-size: 14px;
+  color: #d0d0d0;
+  line-height: 1.6;
+}
+
+/* Картинка внутри карточки */
+
+.feature-img {
+  width: 100%;
+  height: 160px;
+  margin-top: 16px;
+  border-radius: 16px;
+  object-fit: cover;
+  filter: brightness(0.92);
+  transition: 0.3s ease;
+}
+
+.feature-card:hover .feature-img {
+  filter: brightness(1);
+}
+
+/* Адаптив */
+
+@media (max-width: 960px) {
+  .hero {
+    padding: 32px 24px 60px;
+  }
+
+  .hero-content {
+    flex-direction: column;
+  }
+
+  .hero-image {
+    width: 100%;
+    top: 40px;
+  }
+
+  .overview-section {
+    padding: 100px 24px 120px;
+  }
+
+  .overview-box {
+    padding: 32px 24px;
+  }
+
+  .features-section {
+    padding: 70px 24px 90px;
+  }
+
+  .features-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+

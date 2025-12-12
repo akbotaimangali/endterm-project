@@ -1,0 +1,232 @@
+/* =========================
+   MENU PAGE
+========================= */
+
+.menu-page {
+  position: relative;
+  min-height: 100vh;
+  padding: 40px 80px;
+  background: #050506;
+  color: #fff;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+}
+
+/* =========================
+   BACK BUTTON
+========================= */
+
+.back-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 36px;
+  height: 36px;
+
+  border-radius: 999px;
+  border: 1px solid rgba(107, 16, 35, 0.7);
+  background: rgba(0, 0, 0, 0.35);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+  text-decoration: none;
+  color: #fff;
+
+  z-index: 10;
+  transition: 0.25s ease;
+}
+
+.back-btn:hover {
+  background: rgba(107, 16, 35, 0.35);
+  transform: translateX(-2px);
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.menu-header {
+  margin-top: 70px;
+  margin-bottom: 24px;
+}
+
+.menu-title {
+  font-size: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  margin-bottom: 4px;
+}
+
+.menu-subtitle {
+  color: #f5c3de;
+  margin-bottom: 20px;
+}
+
+/* =========================
+   CONTROLS
+========================= */
+
+.menu-controls {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.search-input {
+  flex: 1;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: #0f0e12;
+  border: 1.5px solid rgba(255, 120, 160, 0.35);
+  font-size: 15px;
+  outline: none;
+  color: #fff;
+  transition: 0.25s ease;
+}
+
+.search-input::placeholder {
+  color: #e2b7c8;
+}
+
+.search-input:focus {
+  border-color: rgba(255, 120, 160, 0.9);
+  box-shadow: 0 0 12px rgba(255, 120, 160, 0.55);
+}
+
+.reload-btn {
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1.5px solid rgba(255, 120, 160, 0.35);
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.reload-btn:hover {
+  border-color: rgba(255, 120, 160, 0.9);
+  box-shadow: 0 0 10px rgba(255, 120, 160, 0.45);
+  background: rgba(255, 120, 160, 0.08);
+}
+
+/* =========================
+   FILTERS
+========================= */
+
+.menu-filters {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 120, 160, 0.35);
+  background: transparent;
+  color: #fbe2f0;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.filter-btn:hover {
+  background: rgba(255, 120, 160, 0.16);
+  border-color: rgba(255, 120, 160, 0.9);
+}
+
+.filter-btn.active {
+  background: rgba(255, 120, 160, 0.9);
+  color: #050506;
+  border-color: rgba(255, 120, 160, 1);
+}
+
+/* =========================
+   STATES
+========================= */
+
+.menu-state {
+  margin-top: 40px;
+  color: #c9c9c9;
+}
+
+.menu-empty {
+  margin-top: 32px;
+  color: #d3c7d1;
+}
+
+/* =========================
+   GRID
+========================= */
+
+.menu-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.menu-card {
+  background: #0c0c10;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 135, 181, 0.7);
+  box-shadow: 0 28px 55px rgba(0, 0, 0, 0.75);
+}
+
+.card-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-title {
+  padding: 14px 16px 16px;
+  font-size: 16px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  .menu-page {
+    padding: 24px 20px;
+  }
+
+  .menu-header {
+    margin-top: 60px;
+  }
+}

@@ -1,0 +1,86 @@
+<section class="menu-page">
+  <header class="menu-header">
+    <a routerLink="/" class="back-btn">←</a>
+
+    <div class="menu-title-block">
+      <h1 class="menu-title">SIX HEARTS MENU</h1>
+      <p class="menu-subtitle">Desserts for cozy evenings</p>
+    </div>
+  </header>
+
+  <div class="menu-controls">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Search desserts..."
+      [(ngModel)]="search"
+      (ngModelChange)="onSearchChange($event)"
+    />
+
+    <button type="button" class="reload-btn" (click)="reload()">
+      RELOAD
+    </button>
+  </div>
+
+  <!-- ✅ FILTERS (local) -->
+  <div class="menu-filters">
+    <button
+      type="button"
+      class="filter-btn"
+      [class.active]="filter === 'all'"
+      (click)="setFilter('all')"
+    >
+      All
+    </button>
+
+    <button
+      type="button"
+      class="filter-btn"
+      [class.active]="filter === 'chocolate'"
+      (click)="setFilter('chocolate')"
+    >
+      Chocolate
+    </button>
+
+    <button
+      type="button"
+      class="filter-btn"
+      [class.active]="filter === 'cake'"
+      (click)="setFilter('cake')"
+    >
+      Cakes
+    </button>
+
+    <button
+      type="button"
+      class="filter-btn"
+      [class.active]="filter === 'cream'"
+      (click)="setFilter('cream')"
+    >
+      Creamy
+    </button>
+  </div>
+
+  <div class="menu-state" *ngIf="isLoading">Loading menu...</div>
+  <div class="menu-state" *ngIf="!isLoading && error">{{ error }}</div>
+
+  <ng-container *ngIf="!isLoading && !error">
+    <div class="menu-grid">
+      <p class="menu-empty" *ngIf="filteredItems().length === 0">
+        No desserts found. Try another search or filter.
+      </p>
+
+      <article
+        class="menu-card"
+        *ngFor="let item of filteredItems()"
+        [routerLink]="['/items', item.id]"
+      >
+        <div class="card-image">
+          <img [src]="item.thumb" [alt]="item.name" />
+        </div>
+
+        <h3 class="card-title">{{ item.name }}</h3>
+      </article>
+    </div>
+  </ng-container>
+</section>

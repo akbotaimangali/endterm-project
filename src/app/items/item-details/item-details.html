@@ -1,0 +1,83 @@
+<section
+  class="details-page"
+  *ngIf="item && !isLoading && !error; else detailsState"
+>
+  <div class="details-layout">
+    <div class="details-image">
+      <div class="details-glow"></div>
+      <img [src]="item.thumb" [alt]="item.name" />
+    </div>
+
+    <div class="details-content">
+      <p class="details-tag">
+        {{ item.category }} • {{ item.area }}
+      </p>
+
+      <h1 class="details-title">{{ item.name }}</h1>
+
+      <button
+        type="button"
+        class="fav-btn"
+        (click)="onToggleFavorite()"
+      >
+        <span *ngIf="!isFavorite">♡ Add to favorites</span>
+        <span *ngIf="isFavorite">♥ In favorites</span>
+      </button>
+
+      <div class="details-block">
+        <h2>About this dessert</h2>
+        <p class="details-highlight">
+          {{ item.description }}
+        </p>
+      </div>
+
+      <div class="details-block">
+        <h2>Details</h2>
+
+        <div class="info-row">
+          <div class="info-pill">
+            <span class="label">Calories</span>
+            <span class="value">{{ item.meta.calories }} kcal</span>
+          </div>
+
+          <div class="info-pill">
+            <span class="label">Portion</span>
+            <span class="value">{{ item.meta.portion }}</span>
+          </div>
+
+          <div class="info-pill">
+            <span class="label">Taste</span>
+            <span class="value">{{ item.meta.taste }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="details-block">
+        <h2>Flavor notes</h2>
+
+        <ng-container *ngIf="item.flavorNotes.length; else noNotes">
+          <ul class="notes-list">
+            <li class="note-chip" *ngFor="let note of item.flavorNotes">
+              {{ note }}
+            </li>
+          </ul>
+        </ng-container>
+
+        <ng-template #noNotes>
+          <p class="details-highlight">
+            Soft, gentle sweetness with a cozy café mood.
+          </p>
+        </ng-template>
+      </div>
+
+      <a routerLink="/menu" class="back-link">← Back to menu</a>
+    </div>
+  </div>
+</section>
+
+<ng-template #detailsState>
+  <section class="details-page state">
+    <p *ngIf="isLoading">Loading dessert...</p>
+    <p *ngIf="!isLoading && error">{{ error }}</p>
+  </section>
+</ng-template>

@@ -1,0 +1,69 @@
+<section class="auth-page">
+  <div class="auth-glow"></div>
+
+  <!-- back arrow -->
+  <a routerLink="/" class="back-btn">
+    <svg class="back-icon" width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <path d="M8 12H21" stroke="#6b1023" stroke-width="2.6" stroke-linecap="round" />
+      <path
+        d="M12 7L7 12L12 17"
+        stroke="#6b1023"
+        stroke-width="2.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </a>
+
+  <div class="auth-inner">
+    <div class="auth-box">
+      <h1 class="title">Create account</h1>
+      <p class="subtitle">Join the Six Hearts community</p>
+
+      <!-- ✅ form только для signup -->
+      <form class="auth-form" (ngSubmit)="onSignup()">
+        <input
+          type="text"
+          placeholder="Full name"
+          [(ngModel)]="fullName"
+          name="fullName"
+          class="auth-input"
+        />
+
+        <input
+          type="email"
+          placeholder="Email"
+          [(ngModel)]="email"
+          name="email"
+          class="auth-input"
+        />
+
+        <input
+          type="password"
+          placeholder="Password"
+          [(ngModel)]="password"
+          name="password"
+          class="auth-input"
+        />
+
+        <input
+          type="password"
+          placeholder="Repeat password"
+          [(ngModel)]="repeatPassword"
+          name="repeatPassword"
+          class="auth-input"
+        />
+
+        <button type="submit" class="auth-btn">Sign up</button>
+
+        <p class="error" *ngIf="error">{{ error }}</p>
+      </form>
+
+      <!-- ✅ ВНЕ form: чтобы не триггерить submit и не делать редирект -->
+      <p class="switch">
+        Already have an account?
+        <a routerLink="/login">Login</a>
+      </p>
+    </div>
+  </div>
+</section>

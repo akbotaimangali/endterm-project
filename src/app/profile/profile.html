@@ -1,0 +1,86 @@
+<!-- src/app/profile/profile.html -->
+
+<section class="profile-page">
+  <!-- glow фон (НЕ блокирует клики) -->
+  <div class="profile-glow"></div>
+
+  <!-- ✅ если залогинен -->
+  <ng-container *ngIf="user$ | async as user; else guest">
+    <h1 class="profile-title">Profile</h1>
+
+    <div class="profile-card">
+      <div class="profile-info">
+        <div class="profile-avatar">
+          <img
+            *ngIf="user.photoURL; else initials"
+            [src]="user.photoURL"
+            alt="Avatar"
+          />
+          <ng-template #initials>
+            <div class="avatar-circle">
+              {{ user.displayName?.charAt(0) || user.email?.charAt(0) || 'U' }}
+            </div>
+          </ng-template>
+        </div>
+
+        <div class="profile-text">
+          <p class="profile-name">
+            {{ user.displayName || 'Guest user' }}
+          </p>
+          <p class="profile-email">
+            {{ user.email }}
+          </p>
+        </div>
+      </div>
+
+      <div class="profile-upload">
+        <label class="file-label">
+          <span>Upload profile photo (.jpg / .png)</span>
+          <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+        </label>
+
+        <div class="preview" *ngIf="previewUrl">
+          <p class="preview-title">Preview:</p>
+          <img [src]="previewUrl" alt="Preview" />
+        </div>
+
+        <button
+          type="button"
+          class="upload-btn"
+          (click)="onUpload()"
+          [disabled]="isUploading"
+        >
+          {{ isUploading ? 'Uploading...' : 'Save photo' }}
+        </button>
+
+        <p class="upload-message error" *ngIf="uploadError">
+          {{ uploadError }}
+        </p>
+        <p class="upload-message success" *ngIf="uploadSuccess">
+          {{ uploadSuccess }}
+        </p>
+      </div>
+    </div>
+
+    <button type="button" class="logout-btn" (click)="logout()">
+      Logout
+    </button>
+  </ng-container>
+
+  <!-- ✅ если НЕ залогинен -->
+  <ng-template #guest>
+    <div class="profile-box profile-box-center">
+      <div class="avatar-circle guest-avatar">?</div>
+
+      <p class="info-text">
+        You are not logged in<br />
+        Please login to view your profile and upload a photo.
+      </p>
+
+      <div class="guest-actions">
+        <a routerLink="/login" class="link-btn">Go to Login</a>
+        <a routerLink="/" class="link-btn">Back Home</a>
+      </div>
+    </div>
+  </ng-template>
+</section>

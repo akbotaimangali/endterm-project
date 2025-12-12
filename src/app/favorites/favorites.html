@@ -1,0 +1,61 @@
+<section class="favorites-page">
+  <header class="favorites-header">
+    <a routerLink="/menu" class="back-btn">←</a>
+
+    <div class="favorites-title-block">
+      <h1 class="favorites-title">Favorites</h1>
+      <p class="favorites-subtitle">Saved desserts from Six Hearts Café</p>
+    </div>
+  </header>
+
+  <!-- ✅ merge UI message -->
+  <p class="favorites-state" *ngIf="(mergeMessage$ | async) as msg">
+    {{ msg }}
+  </p>
+
+  <p *ngIf="isLoading" class="favorites-state">Loading favorites...</p>
+
+  <p *ngIf="!isLoading && error" class="favorites-state error">
+    {{ error }}
+  </p>
+
+  <p *ngIf="!isLoading && !error && !favorites.length" class="favorites-state">
+    You don't have any favorites yet.
+  </p>
+
+  <section
+    class="favorites-grid"
+    *ngIf="!isLoading && !error && favorites.length"
+  >
+    <article
+      class="fav-card"
+      *ngFor="let item of favorites"
+      (click)="onOpen(item)"
+    >
+      <div class="fav-image">
+        <img [src]="item.thumb" [alt]="item.name" />
+      </div>
+
+      <div class="fav-body">
+        <h2 class="fav-title">{{ item.name }}</h2>
+
+        <button
+          type="button"
+          class="remove-btn"
+          (click)="onRemove(item.id); $event.stopPropagation()"
+        >
+          Remove
+        </button>
+      </div>
+    </article>
+  </section>
+
+  <button
+    *ngIf="!isLoading && !error && favorites.length"
+    type="button"
+    class="clear-btn"
+    (click)="onClearAll()"
+  >
+    Clear all favorites
+  </button>
+</section>

@@ -1,0 +1,20 @@
+<section class="menu-page">
+  <h1 class="title">Our menu</h1>
+
+  <p *ngIf="isLoading" class="state">Loading...</p>
+  <p *ngIf="!isLoading && error" class="state error">{{ error }}</p>
+
+  <div class="grid" *ngIf="!isLoading && !error">
+    <article
+      class="card"
+      *ngFor="let item of items"
+      [routerLink]="['/items', item.id]"
+    >
+      <div class="image-wrap">
+        <img [src]="item.thumb" [alt]="item.name" />
+      </div>
+
+      <h3>{{ item.name }}</h3>
+    </article>
+  </div>
+</section>
